@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cameron AI Implementation and Management</title>
+<meta name="claude:search" content="Program website for Cameron AI Implementation and Management at the University of St. Thomas Cameron School of Business, with PraxisIQ as industry partner. Visitors read about the 12-week learn, build, shadow and place program, meet the faculty lead and industry partner, see the first company cohort, apply through Handshake and sign in to a student portal preview. Crimson and gold university styling with looping background video, like a fellowship or accelerator landing site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#971b2f;--red2:#6e1222;--gold:#e6bc60;--gold2:#c99a3a;--bg:light-dark(#fff,#140a0c);--alt:light-dark(#f7f3ec,#1d1012);--ink:light-dark(#1f1416,#f3ece6);--mute:light-dark(#5e5254,#bfb2ad);--line:light-dark(#e6ddd2,#3a2528);--card:light-dark(#fff,#24151a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.1;margin:0 0 .4em;font-weight:700}
+h2{font-size:clamp(30px,4vw,46px)}h3{font-size:21px}
+a{color:inherit}html{scroll-behavior:smooth;scroll-padding-top:80px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,9vw,112px) 0}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:64ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font:600 15.5px Inter,sans-serif}
+.gold{background:var(--gold);color:#2a0a10}.gold:hover{background:#f0cc7a}
+.ghost{border-color:currentColor;background:transparent;color:inherit}.ghost:hover{background:rgba(255,255,255,.1)}
+.redb{background:var(--red);color:#fff}.redb:hover{background:var(--red2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+video.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.ann{background:var(--gold);color:#2a0a10;text-align:center;font-size:14.5px;padding:9px 16px;font-weight:500}
+.ann a{font-weight:700}
+header{position:sticky;top:0;z-index:20;background:var(--red);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.hd{display:flex;align-items:center;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:42px;width:auto}
+.brand span{border-left:1px solid rgba(255,255,255,.35);padding-left:14px;font:600 14px/1.25 Inter;max-width:15ch}
+nav{display:flex;gap:22px;margin-left:auto;font-size:15px}
+nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.hcta{display:flex;gap:10px}.hcta .btn{min-height:44px;padding:0 16px}
+#menu{display:none;margin-left:auto;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+@media(max-width:1020px){nav{display:none}#menu{display:block}.hcta .ghost{display:none}
+ header.open nav{display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:var(--red2);padding:12px 24px 20px;gap:0}
+ header.open nav a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12)}}
+@media(max-width:560px){.brand span{display:none}.hcta .gold{padding:0 12px}}
+</style>
+<div class="ann">Applications for the inaugural cohort are open. <a href="https://app.joinhandshake.com/edu/jobs/12170354" target="_blank" rel="noopener">Apply on Handshake →</a></div>
+<header id="hdr">
+ <div class="wrap hd">
+  <a class="brand" href="#top" aria-label="University of St. Thomas home"><img src="ust-logo.png" alt="University of St. Thomas"><span>Cameron School of Business</span></a>
+  <nav id="nav" aria-label="Main">
+   <a href="#program">Program</a><a href="#students">For students</a><a href="#companies">For companies</a><a href="#leadership">Leadership</a><a href="#cohort">Cohort</a>
+  </nav>
+  <div class="hcta"><button class="btn ghost" data-login>Log in</button><a class="btn gold" href="https://app.joinhandshake.com/edu/jobs/12170354" target="_blank" rel="noopener">Apply</a></div>
+  <button id="menu" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+</header>
+
+<style>
+.hero{position:relative;color:#fff;background:#3a0812;min-height:min(88vh,820px);display:flex;align-items:center;overflow:hidden;padding:80px 0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(40,5,12,.88) 0%,rgba(40,5,12,.55) 55%,rgba(40,5,12,.15) 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{display:inline-block;color:var(--gold);font-weight:600;font-size:15px;margin-bottom:18px;border-bottom:1px solid rgba(230,188,96,.5);padding-bottom:6px}
+.hero h1{font-size:clamp(40px,6.2vw,74px);max-width:13ch;line-height:1.02;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:clamp(17px,1.8vw,20px);max-width:56ch;color:#f1e3df;margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.partnerline{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:14px;color:#e8d6d1}
+.partnerline .chip{background:#fff;border-radius:6px;padding:8px 12px;display:inline-flex}
+.partnerline img{height:26px;width:auto}
+</style>
+<section class="hero" id="top">
+ <video class="bgv" src="hero.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+ <div class="wrap">
+  <span class="eyebrow">A Cameron School of Business program · University of St. Thomas, Houston</span>
+  <h1>Cameron AI <em>Implementation</em> and Management</h1>
+  <p>Business students trained as AI forward deployed engineers, certified on Claude, and placed on live AI projects for Houston-area companies. No cost to the student. No cost to the university.</p>
+  <div class="ctas">
+   <a class="btn gold" href="https://app.joinhandshake.com/edu/jobs/12170354" target="_blank" rel="noopener">Apply on Handshake</a>
+   <a class="btn ghost" href="#program">Explore the program</a>
+   <a class="btn ghost" href="#companies">Partner as a company</a>
+  </div>
+  <div class="partnerline">Industry partner <span class="chip"><img src="praxisiq-logo.png" alt="PraxisIQ"></span> · Built on Claude by Anthropic</div>
+ </div>
+</section>
+
+<style>
+.stats{background:var(--red2);color:#fff;padding:0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.stat{padding:30px 20px;border-left:1px solid rgba(255,255,255,.14)}.stat:first-child{border-left:0}
+.stat b{display:block;font:700 clamp(34px,4vw,48px)/1 "Libre Caslon Text",serif;color:var(--gold)}
+.stat span{font-size:14.5px;color:#f0dcd7}
+@media(max-width:760px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){border-left:0}.stat{border-top:1px solid rgba(255,255,255,.14)}}
+</style>
+<section class="stats" aria-label="Program at a glance">
+ <div class="wrap">
+  <div class="stat"><b>12 wks</b><span>One term, alongside the existing curriculum</span></div>
+  <div class="stat"><b>40</b><span>Students in the inaugural cohort</span></div>
+  <div class="stat"><b>3</b><span>Houston-area company partners</span></div>
+  <div class="stat"><b>$0</b><span>Cost to students and to St. Thomas</span></div>
+ </div>
+</section>
+
+<style>
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.fit article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column}
+.fit article p{color:var(--mute);flex:1}
+.fit .tag{color:var(--red);font-weight:700;font-size:14px;margin-bottom:8px}
+:root[data-theme=dark] .fit .tag{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fit .tag{color:var(--gold)}}
+.fit a{font-weight:600;color:var(--red);text-decoration:none}
+@media(max-width:860px){.fit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="fit">
+ <div class="wrap">
+  <h2>Where you fit</h2>
+  <p class="lead">Models are commoditizing. Domain judgment is not. The scarce skill is knowing which workflow is worth automating and what correct looks like, and Cameron students already have it.</p>
+  <div class="fit">
+   <article id="students"><div class="tag">For students</div><h3>Any Cameron major. Real AI work.</h3><p>Business law, analytics and MIS, marketing, finance and accounting students learn prompting, agent design, tool use and evaluation, then ship an agent for a named Houston company before graduation.</p><a href="https://app.joinhandshake.com/edu/jobs/12170354" target="_blank" rel="noopener">Apply on Handshake →</a></article>
+   <article id="companies"><div class="tag">For companies</div><h3>Bring a backlog problem.</h3><p>Submit a scoped use case from your operation. A student team builds it under a PraxisIQ forward deployed engineer, reviewed by your own process owner. PraxisIQ helps scope the business case before you commit.</p><a href="#cohort">See the inaugural cohort →</a></article>
+   <article><div class="tag">For faculty and campus</div><h3>Live projects for your courses.</h3><p>Faculty help select the cohort and connect course work to real deployments. St. Thomas Career Services brings in Houston employers through its existing recruiting relationships.</p><a href="#leadership">Meet the program leads →</a></article>
+  </div>
+ </div>
+</section>
+
+<style>
+.prog{position:relative;color:#fff;background:#1d070b;overflow:hidden}
+.prog::after{content:"";position:absolute;inset:0;background:rgba(25,5,9,.62);z-index:1}
+.prog .wrap{position:relative;z-index:2}
+.prog .lead{color:#e7d5d0}
+.phases{margin-top:44px;display:grid;gap:14px}
+.ph{display:grid;grid-template-columns:340px minmax(0,1fr);gap:28px;align-items:center}.ph p{margin:6px 0 0;font-size:15px;color:#ead7d2;line-height:1.45}
+.ph h3{margin:0;color:var(--gold)}.ph small{display:block;color:#d9c3bd;font:500 14px Inter}
+.track{position:relative;height:56px;background:rgba(255,255,255,.06);border-radius:6px}
+.bar{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,rgba(151,27,47,.95),rgba(151,27,47,.7));border-left:3px solid var(--gold);border-radius:6px;padding:12px 16px;font-size:15px;line-height:1.4;display:flex;align-items:center}
+.weeks{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;font-size:13px;color:#cdb6b0}
+.weeks div:last-child{display:flex;justify-content:space-between}
+@media(max-width:760px){.ph,.weeks{grid-template-columns:minmax(0,1fr);gap:8px}.weeks{display:none}.bar{position:static;height:auto;width:auto!important}.track{height:auto}.bar{min-height:40px}}
+</style>
+<section class="prog" id="program">
+ <video class="bgv" src="flow.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+ <div class="wrap">
+  <h2>The program: learn, build, shadow, place</h2>
+  <p class="lead">Twelve weeks that turn a business student into a forward deployed engineer: the person who sits inside a company, learns how the work actually gets done, and builds the agent that changes it.</p>
+  <div class="phases" id="phases"></div>
+ </div>
+</section>
+
+<style>
+.leave{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px;align-items:start}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.list div{background:var(--card);padding:22px}
+.list b{display:block;font-size:16.5px;margin-bottom:4px}
+.list span{color:var(--mute);font-size:15px}
+.cert{display:inline-block;margin-top:18px;background:var(--gold);color:#2a0a10;font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:3px}
+@media(max-width:900px){.leave{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:560px){.list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section style="background:var(--alt)">
+ <div class="wrap leave">
+  <div><h2>What every student leaves with</h2><p class="lead">A credential, a shipped project with a named customer, and a referral from the person who reviewed the work. Hiring on evidence, not applications.</p><span class="cert">Guaranteed on completion</span></div>
+  <div class="list" id="leave"></div>
+ </div>
+</section>
+
+<style>
+.lead2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.person{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:24px;border-top:4px solid var(--red)}
+.person:nth-child(2){border-top-color:var(--gold)}
+.person img.ph2{width:180px;height:180px;object-fit:cover;border-radius:6px;display:block}
+.role{color:var(--red);font-weight:700;font-size:14px}
+:root[data-theme=dark] .role{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .role{color:var(--gold)}}
+.person h3{margin:4px 0 2px;font-size:24px}
+.person .t{font-size:14.5px;color:var(--mute);margin-bottom:12px}
+.person p{margin:0 0 10px;font-size:15.5px}
+.plogo{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-top:6px}.plogo img{height:30px;width:auto}
+@media(max-width:1000px){.lead2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.person{grid-template-columns:minmax(0,1fr)}.person img.ph2{width:140px;height:140px}}
+</style>
+<section id="leadership">
+ <div class="wrap">
+  <h2>Program leadership</h2>
+  <p class="lead">Led by Cameron School of Business faculty, delivered with an industry partner that deploys AI inside mid-market companies every day.</p>
+  <div class="lead2">
+   <article class="person">
+    <img class="ph2" src="bayram.jpg" alt="Dr. Sidika Gulfem Bayram">
+    <div><div class="role">Program lead</div><h3>Dr. Sidika Gulfem Bayram</h3><div class="t">Cullen Foundation Endowed Chair of Finance and Associate Professor of Finance, Cameron School of Business</div>
+    <p>Dr. Bayram teaches finance by having students practice it with the tools professionals use, building course projects around platforms such as the Bloomberg Terminal. She received the 2025 UST Saint Thomas Aquinas Excellence in Teaching Award and the Cameron School of Business Outstanding Teaching Award.</p>
+    <p>Her recent work focuses on how AI is changing what students entering finance and business need to know, which is the question this program is built to answer.</p></div>
+   </article>
+   <article class="person">
+    <img class="ph2" src="shaw.jpg" alt="John Shaw">
+    <div><div class="role">Industry partner</div><h3>John Shaw</h3><div class="t">CEO and Co-Founder, PraxisIQ</div>
+    <p>John leads PraxisIQ, an AI consultancy that embeds forward deployed engineers inside private equity–backed and mid-market companies to take AI from experiment to production. He has worked in AI for more than ten years.</p>
+    <p>At AWS he led the Global Healthcare and Life Sciences AI/ML team and later the AWS Private Equity team. He founded Nimbo, acquired by Equinix in 2015, and wrote a book on cloud computing in 2008.</p>
+    <span class="plogo"><img src="praxisiq-logo.png" alt="PraxisIQ"></span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<style>
+.cohort{background:var(--red);color:#fff}
+.cohort .lead{color:#f3dcd7}
+.co{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.co article{border-radius:8px;padding:28px;min-height:250px;display:flex;flex-direction:column;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18)}
+.co article.on{background:#fff;color:#1f1416;border:0}
+.co .st{font-size:13px;font-weight:700;align-self:flex-start;padding:4px 10px;border-radius:3px;background:var(--gold);color:#2a0a10;margin-bottom:auto}
+.co article:not(.on) .st{background:transparent;border:1px dashed rgba(255,255,255,.5);color:#fff}
+.co h3{font-size:25px;margin:28px 0 8px}
+.co p{margin:0;font-size:15px;opacity:.85}
+.mark{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-top:24px;background:var(--red);color:#fff;font:700 18px "Libre Caslon Text",serif}
+.co article.on .mark{width:auto;height:110px;border-radius:0;background:none;place-items:start}.co article.on .mark img{height:110px;width:auto}.co article:not(.on) .mark{background:transparent;border:1px dashed rgba(255,255,255,.5)}
+@media(max-width:900px){.co{grid-template-columns:minmax(0,1fr)}.co article{min-height:0}}
+</style>
+<section class="cohort" id="cohort">
+ <div class="wrap">
+  <h2>The inaugural cohort</h2>
+  <p class="lead">Three Houston-area organizations bring a real, scoped problem from their backlog. Student teams build against it, and the work is reviewed by the company's own process owner.</p>
+  <div class="co" id="co"></div>
+ </div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:3px solid var(--red)}
+.steps div{padding:24px 20px 0 0;position:relative}
+.steps div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.steps b{display:block;font:700 19px "Libre Caslon Text",serif;margin:6px 0}
+.steps span{color:var(--mute);font-size:15px}
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.gets div{border-left:3px solid var(--gold);padding-left:16px}
+.gets b{display:block}
+.gets span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.steps,.gets{grid-template-columns:minmax(0,1fr)}.steps{border-top:0;border-left:3px solid var(--red);padding-left:20px}.steps div{padding:0 0 22px}.steps div::before{left:-29px;top:4px}}
+</style>
+<section>
+ <div class="wrap">
+  <h2>Customer use cases are the curriculum and the hiring funnel</h2>
+  <p class="lead">Every project starts as a real problem a company needs solved, and ends as evidence on a student's record.</p>
+  <div class="steps" id="steps"></div>
+  <div class="gets">
+   <div><b>Skills</b><span>Agent design, evaluation and systems integration</span></div>
+   <div><b>Work experience</b><span>A named customer engagement before graduation</span></div>
+   <div><b>Placement</b><span>A referral from the person who reviewed the work</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.score{background:var(--alt)}
+.areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:40px}
+.areas div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.areas b{display:block;font-size:16px;margin-bottom:6px}
+.areas span{font-size:14px;color:var(--mute)}
+.targets{margin-top:36px;display:grid;gap:10px}
+.tg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tg b{color:var(--red)}
+:root[data-theme=dark] .tg b{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tg b{color:var(--gold)}}
+@media(max-width:1000px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.areas,.tg{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="score" id="impact">
+ <div class="wrap">
+  <h2>How the pilot is measured</h2>
+  <p class="lead">Five areas tracked from enrollment to placement, covering student development, AI implementation and business value for participating companies.</p>
+  <div class="areas" id="areas"></div>
+  <div class="targets" id="targets"></div>
+ </div>
+</section>
+
+<style>
+.comm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rows span{color:var(--mute);font-size:14.5px;white-space:nowrap}
+@media(max-width:900px){.comm{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<section>
+ <div class="wrap comm">
+  <div><h2>A Claude builder community, not a course roster</h2><p class="lead">The cohort publishes into a shared showcase: prompts, agents, evaluation harnesses and the things that did not work. Peers review, practitioners comment, and the strongest patterns travel back into live engagements.</p></div>
+  <div class="rows">
+   <div><b>Weekly build nights and demo showcases on campus</b><span>In person</span></div>
+   <div><b>Use-case library shared across cohorts and companies</b><span>Always on</span></div>
+   <div><b>Office hours with PraxisIQ FDEs and Anthropic-led sessions</b><span>Monthly</span></div>
+   <div><b>Alumni channel that keeps placed graduates in the network</b><span>Ongoing</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.cta{position:relative;color:#fff;background:var(--red);overflow:hidden;text-align:center}
+.cta::after{content:"";position:absolute;inset:0;background:rgba(60,8,18,.45);z-index:1}
+.cta .wrap{position:relative;z-index:2}
+.cta p{color:#f3dcd7;max-width:56ch;margin:0 auto 30px;font-size:18px}
+.cta .ctas{justify-content:center}
+</style>
+<section class="cta">
+ <video class="bgv" src="grid.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+ <div class="wrap">
+  <h2>Ready to build the AI workforce of the future?</h2>
+  <p>Applications for the inaugural cohort are open to Cameron School of Business students. Already enrolled? Sign in to track your certification, project and opportunities.</p>
+  <div class="ctas"><a class="btn gold" href="https://app.joinhandshake.com/edu/jobs/12170354" target="_blank" rel="noopener">Apply on Handshake</a><button class="btn ghost" data-login>Log in to the program</button></div>
+ </div>
+</section>
+
+<style>
+footer{background:#1a0609;color:#e6d6d1;padding:56px 0 28px;font-size:15px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.ft img.u{height:52px;width:auto;margin-bottom:16px}
+.ft h4{color:var(--gold);font:600 14px Inter;margin:0 0 12px}
+.ft a{display:block;text-decoration:none;padding:4px 0;opacity:.85}.ft a:hover{opacity:1;text-decoration:underline}
+.ft .chip{display:inline-flex;background:#fff;border-radius:6px;padding:8px 12px}.ft .chip img{height:28px;width:auto}
+.base{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;opacity:.7;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(max-width:860px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ft{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="ft">
+   <div><img class="u" src="ust-logo.png" alt="University of St. Thomas"><div>Cameron AI Implementation and Management is a Cameron School of Business program at the University of St. Thomas.</div><div style="margin-top:10px">3800 Montrose Blvd, Houston, TX 77006</div></div>
+   <div><h4>The program</h4><a href="#program">Curriculum</a><a href="#leadership">Leadership</a><a href="#cohort">Inaugural cohort</a><a href="#impact">How it is measured</a></div>
+   <div><h4>Get involved</h4><a href="https://app.joinhandshake.com/edu/jobs/12170354" target="_blank" rel="noopener">Apply on Handshake</a><a href="#companies">Partner as a company</a><a href="#" data-login>Student log in</a></div>
+   <div><h4>Industry partner</h4><span class="chip"><img src="praxisiq-logo.png" alt="PraxisIQ"></span><div style="margin-top:12px;font-size:14px">Delivered with PraxisIQ. Students train and build on Claude by Anthropic.</div></div>
+  </div>
+  <div class="base"><span>© 2026 University of St. Thomas · Cameron School of Business</span><span>Crescamus in Christo</span></div>
+ </div>
+</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,4,8,.72);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.box{background:var(--card);color:var(--ink);width:100%;max-width:440px;border-radius:10px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.box .top{background:var(--red);color:#fff;padding:22px 26px;display:flex;align-items:center;justify-content:space-between}
+.box .top img{height:34px}
+.box form{padding:26px;display:grid;gap:14px}
+.box label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.box input{font:16px Inter;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.x{background:none;border:0;color:#fff;width:44px;height:44px;font-size:26px;cursor:pointer}
+.note{font-size:13px;color:var(--mute);margin:0}
+.err{color:#c0392b;font-size:14px;min-height:1em;margin:0}
+.portal{position:fixed;inset:0;z-index:40;background:var(--alt);overflow:auto;display:none}
+.portal.show{display:block}
+.pbar{background:var(--red);color:#fff}
+.pbar .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.pbar img{height:36px}.pbar .sp{margin-left:auto;font-size:14.5px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+.pc h3{font-size:18px}
+.prog2{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:10px 0 6px}.prog2 i{display:block;height:100%;background:var(--red)}
+.mods div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.mods em{font-style:normal;font-size:13px;color:var(--mute)}
+.mods .d em{color:#2e7d4f;font-weight:600}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="modal" id="login" role="dialog" aria-modal="true" aria-labelledby="lt">
+ <div class="box">
+  <div class="top"><img src="ust-logo.png" alt="University of St. Thomas"><button class="x" id="lx" aria-label="Close">×</button></div>
+  <form id="lf" novalidate>
+   <h3 id="lt" style="margin:0">Log in to the program</h3>
+   <label>St. Thomas email<input id="em" type="email" autocomplete="username" placeholder="name@stthom.edu"></label>
+   <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+   <p class="err" id="le"></p>
+   <button class="btn redb" type="submit">Log in</button>
+   <p class="note">Preview: sign-in is not yet connected to a live account system. Any St. Thomas email and password opens the student portal preview.</p>
+  </form>
+ </div>
+</div>
+
+<div class="portal" id="portal" aria-label="Student portal">
+ <div class="pbar"><div class="wrap"><img src="ust-logo.png" alt="University of St. Thomas"><b>Cameron AI · Student portal</b><span class="sp" id="who"></span><button class="btn ghost" id="lo" style="min-height:40px">Log out</button></div></div>
+ <div class="wrap" style="padding-top:32px;padding-bottom:60px">
+  <h2 id="hi" style="font-size:34px"></h2>
+  <p class="note">Portal preview with sample progress.</p>
+  <div class="pgrid">
+   <div class="pc"><h3>Claude certification</h3><div class="prog2"><i style="width:33%"></i></div><div class="note">2 of 6 modules complete</div><div class="mods" id="mods" style="margin-top:12px"></div></div>
+   <div class="pc"><h3>Your project</h3><p style="margin:0 0 6px"><b>Gulf Coast Blood Bank</b></p><p class="note" style="margin-bottom:14px">Use case in scoping with PraxisIQ. Team assignments are released in week 4.</p><div class="mods"><div><span>FDE mentor</span><em>Assigned week 4</em></div><div><span>Customer review</span><em>Week 8</em></div><div><span>Demo showcase</span><em>Week 12</em></div></div></div>
+   <div class="pc"><h3>This week</h3><div class="mods"><div><span>Build night · Cameron School</span><em>Thu 6:00 pm</em></div><div><span>PraxisIQ FDE office hours</span><em>Fri 12:00 pm</em></div><div><span>Prompt engineering lab</span><em>Due Sun</em></div></div><a class="btn redb" style="margin-top:16px" href="https://app.joinhandshake.com/edu/jobs/12170354" target="_blank" rel="noopener">View on Handshake</a></div>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const phases=[
+ ['Learn','Weeks 1–3',0,25,'Claude fundamentals, prompt engineering and agent architecture. Free training and Claude credits for every student.'],
+ ['Build','Weeks 4–8',25,41.6,'Each student ships an agent against a scoped use case from a partner company backlog.'],
+ ['Shadow','Weeks 6–12',41.6,58.4,'Shadow a working PraxisIQ FDE on a live deployment and sit in on customer reviews.'],
+ ['Place','Week 12 onward',91.6,8.4,'Portfolio and customer reference go to the hiring network as a warm referral.']];
+$('#phases').innerHTML=phases.map(p=>`<div class="ph"><div><h3>${p[0]}</h3><small>${p[1]}</small><p>${p[4]}</p></div><div class="track"><div class="bar" style="left:${p[2]}%;width:${p[3]}%">${p[0]==='Place'?'':p[1]}</div></div></div>`).join('')+
+ `<div class="weeks"><div></div><div>${[1,3,6,9,12].map(w=>`<span>Week ${w}</span>`).join('')}</div></div>`;
+const leave=[['Claude certification','An industry-recognized credential earned through the curriculum.'],['Production AI experience','A working agent deployed for a real Houston-area company, not a class exercise.'],['A portfolio-ready project','Documented build, measured business impact and a customer reference.'],['FDE mentorship','Time alongside a working forward deployed engineer on a live deployment.'],['A warm career referral','Introductions to internships and roles across the PraxisIQ hiring network.'],['Free tools and community','Claude credits and membership in the St. Thomas AI Community.']];
+$('#leave').innerHTML=leave.map(l=>`<div><b>${l[0]}</b><span>${l[1]}</span></div>`).join('');
+const co=[['on','Confirmed','Gulf Coast Blood Bank','Houston-area partner bringing a live operational use case to the first cohort.','<img src="gcb-logo.png" alt="Gulf Coast Blood logo">'],['','To be announced','Company partner TBD','A second Houston-area company partner will be announced soon.','?'],['','To be announced','Company partner TBD','A third Houston-area company partner will be announced soon.','?']];
+$('#co').innerHTML=co.map(c=>`<article class="${c[0]}"><span class="st">${c[1]}</span><div class="mark">${c[4]}</div><h3>${c[2]}</h3><p>${c[3]}</p></article>`).join('');
+const steps=[['Company submits a use case','A partner company posts a real, scoped problem from its backlog.'],['Student builds and reviews','Work is reviewed by a PraxisIQ FDE and the company’s own process owner.'],['Evidence enters the record','Shipped project, named customer and measurable outcome go on the student profile.'],['The network hires the builder','Hiring managers who saw the work make the offer. No cold application.']];
+$('#steps').innerHTML=steps.map((s,i)=>`<div><span>Step ${i+1}</span><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
+const areas=[['Program delivery and certification','Enrollment, curriculum completion, Claude certifications, hands-on sessions'],['Use case development','Use cases identified, selected, built, tested and deployed'],['Business impact','Hours saved, cost reductions, fewer manual errors'],['Adoption and sustainability','Employees using solutions and adoption after the pilot'],['Career development','Portfolio projects, interviews generated, offers influenced']];
+$('#areas').innerHTML=areas.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+const tg=[['Student certification','80%+ of enrolled students complete training and earn certification'],['AI implementation','1–2 real-world company use cases deployed'],['Business value','Demonstrable time savings, cost reductions or productivity gains'],['Production adoption','At least one AI solution actively used by company employees'],['Student experience','Every student completes at least one portfolio-ready project'],['Program scalability','Positive feedback from companies and university stakeholders, supporting a larger cohort']];
+$('#targets').innerHTML='<h3 style="margin-bottom:6px">Pilot success criteria</h3>'+tg.map(t=>`<div class="tg"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+const mods=[['Claude fundamentals',1],['Prompt engineering',1],['Agent architecture',0],['Tool use and integration',0],['Evaluation',0],['Certification exam',0]];
+$('#mods').innerHTML=mods.map(m=>`<div class="${m[1]?'d':''}"><span>${m[0]}</span><em>${m[1]?'Complete':'Upcoming'}</em></div>`).join('');
+
+const hdr=$('#hdr'),menu=$('#menu');
+menu.addEventListener('click',()=>{const o=hdr.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+$('#nav').addEventListener('click',e=>{if(e.target.tagName==='A')hdr.classList.remove('open')});
+const login=$('#login'),portal=$('#portal');
+const openL=e=>{e.preventDefault();login.classList.add('show');setTimeout(()=>$('#em').focus(),30)};
+document.querySelectorAll('[data-login]').forEach(b=>b.addEventListener('click',openL));
+const closeL=()=>login.classList.remove('show');
+$('#lx').addEventListener('click',closeL);
+login.addEventListener('click',e=>{if(e.target===login)closeL()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeL()});
+const show=em=>{const n=em.split('@')[0].split(/[._]/).filter(Boolean).map(s=>s[0].toUpperCase()+s.slice(1)).join(' ');$('#who').textContent=em;$('#hi').textContent='Welcome back, '+(n||'student');portal.classList.add('show');document.body.style.overflow='hidden'};
+$('#lf').addEventListener('submit',e=>{e.preventDefault();const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value;
+ if(!/^[^@\s]+@([a-z0-9-]+\.)*stthom\.edu$/.test(em)){$('#le').textContent='Use your St. Thomas email address (name@stthom.edu).';return}
+ if(!pw){$('#le').textContent='Enter your password.';return}
+ $('#le').textContent='';closeL();try{sessionStorage.setItem('cai-user',em)}catch(x){}show(em)});
+$('#lo').addEventListener('click',()=>{portal.classList.remove('show');document.body.style.overflow='';try{sessionStorage.removeItem('cai-user')}catch(x){}});
+try{const u=sessionStorage.getItem('cai-user');if(u)show(u)}catch(x){}
+}
+</script>
+</body>
+</html>
